@@ -1,0 +1,59 @@
+{
+  "name": "@rageshpikalmunde/capacitor-msal-broker",
+  "version": "1.0.1",
+  "description": "Capacitor plugin for MSAL authentication with broker support for Intune/Conditional Access",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "dist/",
+    "ios/Sources/",
+    "RageshpikalmundeCapacitorMsalBroker.podspec"
+  ],
+  "author": {
+    "name": "Ragesh Pikalmunde",
+    "url": "https://github.com/rpragesh"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rpragesh/capacitor-msal-broker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rpragesh/capacitor-msal-broker/issues"
+  },
+  "homepage": "https://github.com/rpragesh/capacitor-msal-broker#readme",
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "native",
+    "msal",
+    "azure",
+    "authentication",
+    "intune",
+    "broker"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc && rollup -c rollup.config.mjs",
+    "clean": "rimraf ./dist",
+    "watch": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "@rollup/plugin-node-resolve": "^15.3.0",
+    "rimraf": "^6.0.1",
+    "rollup": "^4.22.5",
+    "typescript": "~5.5.4"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^7.0.0"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  }
+}
