@@ -1,6 +1,6 @@
 {
   "name": "@rageshpikalmunde/capacitor-msal-broker",
-  "version": "1.0.1",
+  "version": "1.0.6",
   "description": "Capacitor plugin for MSAL authentication with broker support for Intune/Conditional Access",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",

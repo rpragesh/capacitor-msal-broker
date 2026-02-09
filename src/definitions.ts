@@ -36,6 +36,7 @@ export interface MsalBrokerLoginOptions {
 export interface MsalBrokerSilentOptions {
   identifier: string;
   forceRefresh?: boolean;
+  scopes?: string[];
 }
 
 export interface MsalBrokerPlugin {

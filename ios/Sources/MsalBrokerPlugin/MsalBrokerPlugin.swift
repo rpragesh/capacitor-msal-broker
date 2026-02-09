@@ -190,7 +190,11 @@ public class MsalBrokerPlugin: CAPPlugin, CAPBridgedPlugin {
         
         let forceRefresh = call.getBool("forceRefresh") ?? false
         
+        // Use custom scopes if provided, otherwise use default scopes from initialization
+        let requestScopes = call.getArray("scopes", String.self) ?? self.scopes
+        
         print("[MsalBroker] Attempting silent token acquisition for: \(identifier)")
+        print("[MsalBroker] Using scopes: \(requestScopes)")
         
         // Try to find account by identifier
         var account: MSALAccount?
@@ -206,7 +210,7 @@ public class MsalBrokerPlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         
-        let parameters = MSALSilentTokenParameters(scopes: self.scopes, account: msalAccount)
+        let parameters = MSALSilentTokenParameters(scopes: requestScopes, account: msalAccount)
         parameters.forceRefresh = forceRefresh
         
         applicationContext.acquireTokenSilent(with: parameters) { [weak self] (result, error) in

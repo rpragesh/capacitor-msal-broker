@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name = 'RageshpikalmundeCapacitorMsalBroker'
-  s.version = '1.0.1'
+  s.version = '1.0.6'
   s.summary = 'Capacitor plugin for MSAL authentication with broker support'
   s.license = 'MIT'
   s.homepage = 'https://github.com/rpragesh/capacitor-msal-broker'
