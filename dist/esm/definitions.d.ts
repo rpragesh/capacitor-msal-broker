@@ -22,6 +22,7 @@ export interface MsalBrokerInitOptions {
     scopes?: string[];
     redirectUri?: string;
     knownAuthorities?: string[];
+    /** iOS only. Keychain sharing group for SSO across apps. Ignored on Android. */
     keychainGroup?: string;
     brokerEnabled?: boolean;
 }

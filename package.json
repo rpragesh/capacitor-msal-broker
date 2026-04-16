@@ -1,6 +1,6 @@
 {
   "name": "@rageshpikalmunde/capacitor-msal-broker",
-  "version": "1.0.6",
+  "version": "2.0.0",
   "description": "Capacitor plugin for MSAL authentication with broker support for Intune/Conditional Access",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
@@ -9,6 +9,8 @@
   "files": [
     "dist/",
     "ios/Sources/",
+    "android/src/main/",
+    "android/build.gradle",
     "RageshpikalmundeCapacitorMsalBroker.podspec"
   ],
   "author": {
@@ -32,7 +34,9 @@
     "azure",
     "authentication",
     "intune",
-    "broker"
+    "broker",
+    "android",
+    "ios"
   ],
   "scripts": {
     "build": "npm run clean && tsc && rollup -c rollup.config.mjs",
@@ -42,6 +46,7 @@
   },
   "devDependencies": {
     "@capacitor/core": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
     "@capacitor/ios": "^7.0.0",
     "@rollup/plugin-node-resolve": "^15.3.0",
     "rimraf": "^6.0.1",
@@ -54,6 +59,9 @@
   "capacitor": {
     "ios": {
       "src": "ios"
+    },
+    "android": {
+      "src": "android"
     }
   }
 }
