@@ -35,6 +35,12 @@ export interface MsalBrokerSilentOptions {
     forceRefresh?: boolean;
     scopes?: string[];
 }
+export interface MsalBrokerMAMOptions {
+    upn: string;
+    aadId: string;
+    tenantId: string;
+    authority?: string;
+}
 export interface MsalBrokerPlugin {
     initialize(options: MsalBrokerInitOptions): Promise<{
         success: boolean;
@@ -45,6 +51,14 @@ export interface MsalBrokerPlugin {
         accounts: MsalBrokerAccount[];
     }>;
     logout(): Promise<{
+        success: boolean;
+    }>;
+    registerForMAM(options: MsalBrokerMAMOptions): Promise<{
+        success: boolean;
+    }>;
+    unregisterFromMAM(options: {
+        upn: string;
+    }): Promise<{
         success: boolean;
     }>;
 }

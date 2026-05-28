@@ -7,6 +7,7 @@ import type {
   MsalBrokerSilentOptions,
   MsalBrokerAuthResult,
   MsalBrokerAccount,
+  MsalBrokerMAMOptions,
 } from './definitions';
 
 export class MsalBrokerWeb extends WebPlugin implements MsalBrokerPlugin {
@@ -27,6 +28,14 @@ export class MsalBrokerWeb extends WebPlugin implements MsalBrokerPlugin {
   }
 
   async logout(): Promise<{ success: boolean }> {
+    throw this.unimplemented('MSAL Broker is not available on web.');
+  }
+
+  async registerForMAM(_options: MsalBrokerMAMOptions): Promise<{ success: boolean }> {
+    throw this.unimplemented('MSAL Broker is not available on web.');
+  }
+
+  async unregisterFromMAM(_options: { upn: string }): Promise<{ success: boolean }> {
     throw this.unimplemented('MSAL Broker is not available on web.');
   }
 }

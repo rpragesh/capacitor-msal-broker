@@ -23,6 +23,9 @@ import com.microsoft.identity.client.exception.MsalClientException;
 import com.microsoft.identity.client.exception.MsalException;
 import com.microsoft.identity.client.exception.MsalUiRequiredException;
 
+import com.microsoft.intune.mam.client.app.MAMComponents;
+import com.microsoft.intune.mam.policy.MAMEnrollmentManager;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -370,6 +373,77 @@ public class MsalBrokerPlugin extends Plugin {
         }
     }
 
+    // MARK: - Intune MAM Enrollment
+
+    /**
+     * Register the authenticated user for Intune MAM (App Protection Policies).
+     * Call this after a successful login to enable Intune policy enforcement.
+     */
+    @PluginMethod()
+    public void registerForMAM(PluginCall call) {
+        String upn = call.getString("upn");
+        String aadId = call.getString("aadId");
+        String tenantId = call.getString("tenantId");
+        String authority = call.getString("authority",
+                "https://login.microsoftonline.com/organizations");
+
+        if (upn == null || upn.isEmpty()) {
+            call.reject("Missing required parameter: upn (User Principal Name)");
+            return;
+        }
+        if (aadId == null || aadId.isEmpty()) {
+            call.reject("Missing required parameter: aadId (Azure AD Object ID)");
+            return;
+        }
+        if (tenantId == null || tenantId.isEmpty()) {
+            call.reject("Missing required parameter: tenantId");
+            return;
+        }
+
+        Log.i(TAG, "Registering account for MAM: " + upn);
+
+        MAMEnrollmentManager enrollmentManager = MAMComponents.get(MAMEnrollmentManager.class);
+        if (enrollmentManager != null) {
+            enrollmentManager.registerAccountForMAM(upn, aadId, tenantId, authority);
+            JSObject result = new JSObject();
+            result.put("success", true);
+            call.resolve(result);
+        } else {
+            Log.e(TAG, "MAMEnrollmentManager not available");
+            call.reject("MAM enrollment manager not available", "MAM_NOT_AVAILABLE");
+        }
+    }
+
+    /**
+     * Unregister the user from Intune MAM (removes app protection policies).
+     * Call this on logout.
+     */
+    @PluginMethod()
+    public void unregisterFromMAM(PluginCall call) {
+        String upn = call.getString("upn");
+        if (upn == null || upn.isEmpty()) {
+            call.reject("Missing required parameter: upn (User Principal Name)");
+            return;
+        }
+
+        unregisterFromMAMInternal(upn);
+
+        JSObject result = new JSObject();
+        result.put("success", true);
+        call.resolve(result);
+    }
+
+    // Internal helper for MAM unregistration (used by logout)
+    private void unregisterFromMAMInternal(String upn) {
+        MAMEnrollmentManager enrollmentManager = MAMComponents.get(MAMEnrollmentManager.class);
+        if (enrollmentManager != null) {
+            Log.i(TAG, "Unregistering account from MAM: " + upn);
+            enrollmentManager.unregisterAccountForMAM(upn);
+        } else {
+            Log.w(TAG, "MAMEnrollmentManager not available for unregistration");
+        }
+    }
+
     // MARK: - Logout
 
     @PluginMethod()
@@ -395,6 +469,12 @@ public class MsalBrokerPlugin extends Plugin {
             final boolean[] hasError = {false};
 
             for (IAccount account : accounts) {
+                // Unregister from MAM before removing account
+                String upn = account.getUsername();
+                if (upn != null && !upn.isEmpty()) {
+                    unregisterFromMAMInternal(upn);
+                }
+
                 msalApp.removeAccount(account,
                         new IMultipleAccountPublicClientApplication.RemoveAccountCallback() {
                             @Override

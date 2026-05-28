@@ -21,6 +21,12 @@ var capacitorMsalBroker = (function (exports, core) {
         async logout() {
             throw this.unimplemented('MSAL Broker is not available on web.');
         }
+        async registerForMAM(_options) {
+            throw this.unimplemented('MSAL Broker is not available on web.');
+        }
+        async unregisterFromMAM(_options) {
+            throw this.unimplemented('MSAL Broker is not available on web.');
+        }
     }
 
     var web = /*#__PURE__*/Object.freeze({

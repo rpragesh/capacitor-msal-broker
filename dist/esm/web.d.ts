@@ -1,5 +1,5 @@
 import { WebPlugin } from '@capacitor/core';
-import type { MsalBrokerPlugin, MsalBrokerInitOptions, MsalBrokerLoginOptions, MsalBrokerSilentOptions, MsalBrokerAuthResult, MsalBrokerAccount } from './definitions';
+import type { MsalBrokerPlugin, MsalBrokerInitOptions, MsalBrokerLoginOptions, MsalBrokerSilentOptions, MsalBrokerAuthResult, MsalBrokerAccount, MsalBrokerMAMOptions } from './definitions';
 export declare class MsalBrokerWeb extends WebPlugin implements MsalBrokerPlugin {
     initialize(_options: MsalBrokerInitOptions): Promise<{
         success: boolean;
@@ -10,6 +10,14 @@ export declare class MsalBrokerWeb extends WebPlugin implements MsalBrokerPlugin
         accounts: MsalBrokerAccount[];
     }>;
     logout(): Promise<{
+        success: boolean;
+    }>;
+    registerForMAM(_options: MsalBrokerMAMOptions): Promise<{
+        success: boolean;
+    }>;
+    unregisterFromMAM(_options: {
+        upn: string;
+    }): Promise<{
         success: boolean;
     }>;
 }

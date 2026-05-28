@@ -15,5 +15,11 @@ export class MsalBrokerWeb extends WebPlugin {
     async logout() {
         throw this.unimplemented('MSAL Broker is not available on web.');
     }
+    async registerForMAM(_options) {
+        throw this.unimplemented('MSAL Broker is not available on web.');
+    }
+    async unregisterFromMAM(_options) {
+        throw this.unimplemented('MSAL Broker is not available on web.');
+    }
 }
 //# sourceMappingURL=web.js.map

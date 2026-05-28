@@ -40,10 +40,19 @@ export interface MsalBrokerSilentOptions {
   scopes?: string[];
 }
 
+export interface MsalBrokerMAMOptions {
+  upn: string;
+  aadId: string;
+  tenantId: string;
+  authority?: string;
+}
+
 export interface MsalBrokerPlugin {
   initialize(options: MsalBrokerInitOptions): Promise<{ success: boolean }>;
   login(options?: MsalBrokerLoginOptions): Promise<MsalBrokerAuthResult>;
   acquireTokenSilently(options: MsalBrokerSilentOptions): Promise<MsalBrokerAuthResult>;
   getAccounts(): Promise<{ accounts: MsalBrokerAccount[] }>;
   logout(): Promise<{ success: boolean }>;
+  registerForMAM(options: MsalBrokerMAMOptions): Promise<{ success: boolean }>;
+  unregisterFromMAM(options: { upn: string }): Promise<{ success: boolean }>;
 }
